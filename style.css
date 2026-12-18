@@ -1,0 +1,7 @@
+img {
+  max-width: 100%;
+  max-height: 85vh;  /* 高度最多佔螢幕可視範圍的 85% */
+  width: auto;
+  height: auto;
+  display: block;
+}

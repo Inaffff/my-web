@@ -3,11 +3,67 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>我的網站</title>
+  <title>我的個人網站</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <h1>Hello GitHub Pages</h1>
-  <img src="./images/150999253_p0.png" alt="150999253_p0.png">
+  <div class="container">
+    <!-- 頂部原本的圖片（可保留當頭像/封面，或不需要的話可以直接刪除此行） -->
+    <img src="./images/150999253_p0.png" alt="封面圖片" class="hero-img">
+
+    <h1>你好</h1>
+    <p class="bio">Welcome</p>
+
+    <div class="links">
+      <!-- 替換成你的 YouTube 頻道網址 -->
+      <a href="https://www.youtube.com/@lefthand8754" target="_blank" rel="noopener noreferrer" class="btn yt">
+        YouTube
+      </a>
+      <!-- 替換成你的 osu 網址 -->
+      <a href="https://osu.ppy.sh/users/3565932" target="_blank" rel="noopener noreferrer" class="btn">
+        osu!
+      </a>
+      <!-- 替換成你的 X (Twitter) 網址 -->
+      <a href="https://x.com/lefthand10167" target="_blank" rel="noopener noreferrer" class="btn">
+        X
+      </a>
+    </div>
+        <!-- 遊戲 ID 區塊 -->
+    <div class="game-ids">
+      <h2>遊戲 ID（點擊複製）</h2>
+
+      <div class="id-card" onclick="copyText('26055876', this)">
+        <span class="game-name">GBF</span>
+        <span class="id-code">26055876</span>
+      </div>
+
+      <div class="id-card" onclick="copyText('104274175', this)">
+        <span class="game-name">バンドリ！</span>
+        <span class="id-code">104274175</span>
+      </div>
+    </div>
+
+  </div>
+  <script>
+    function copyText(text, element) {
+      navigator.clipboard.writeText(text).then(() => {
+        const idSpan = element.querySelector('.id-code');
+
+        // 如果之前有正在倒數的計時器，先清除掉重新計算
+        if (element.copyTimer) {
+          clearTimeout(element.copyTimer);
+        }
+
+        idSpan.textContent = '已複製！';
+        element.classList.add('copied');
+
+        // 1500 代表 1.5 秒後恢復成原本的 ID（想更快或更慢可自行改數字）
+        element.copyTimer = setTimeout(() => {
+          idSpan.textContent = text;
+          element.classList.remove('copied');
+        }, 1500);
+      });
+    }
+  </script>
 </body>
 </html>

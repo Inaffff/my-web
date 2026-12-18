@@ -4,21 +4,36 @@
   padding: 0;
 }
 
+/* 將原本 body 裡的 background-image 等屬性刪掉，保留排版設定 */
 body {
   font-family: "Microsoft JhengHei", sans-serif;
   color: #f4f4f5;
   display: flex;
   justify-content: center;
-  padding: 40px 20px;
-  min-height: 100vh;
+  align-items: flex-start;
+  padding: 24px 16px;
+  min-height: 100svh;
+  position: relative;
+  background-color: #18181b; /* 圖片載入前的底色 */
+}
 
-  /* 設定背景圖片 */
+/* 改用固定偽元素承載背景圖，手機與電腦都能穩定固定不放大 */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   background-image: url('./images/147428195_p0.jpg');
   background-repeat: no-repeat;
   background-position: center center;
-  background-size: cover;          /* 圖片鋪滿整個螢幕 */
-  background-attachment: fixed;    /* 關鍵：背景固定不隨滾輪滑動 */
+  background-size: cover;
+  z-index: -1;
 }
+
+
+
 
 /* 為了讓文字在背景圖上看得清楚，幫容器加上半透明磨砂玻璃背景 */
 .container {
@@ -132,4 +147,28 @@ h1 {
   font-size: 0.95rem;
   font-weight: bold;
   color: #ffffff;
+}
+/* 針對手機螢幕（寬度小於 600px）微調排版 */
+@media (max-width: 600px) {
+  body {
+    padding: 16px 12px;
+  }
+
+  .container {
+    margin-top: 0;
+    padding: 24px 16px;
+    border-radius: 16px;
+  }
+
+  .hero-img {
+    max-height: 30vh;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .id-card {
+    padding: 12px 14px;
+  }
 }
